@@ -1,7 +1,11 @@
 import { COMPANY } from '../data/site'
-import { leadershipSignals } from '../data/experience'
+import { academicPositioning } from '../data/research'
+import { SECTION } from '../data/sections'
+import { useSectionNav } from '../context/SectionNavContext'
 
 export function About() {
+  const { goTo } = useSectionNav()
+
   return (
     <section
       id="about"
@@ -16,12 +20,13 @@ export function About() {
             About
           </p>
           <h2 className="mt-3 font-display text-3xl tracking-tight text-ink sm:text-4xl">
-            Senior engineer. Founder. Delivery owner.
+            Emerging researcher. Software engineer. Founder.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            <strong className="font-semibold text-ink">Bernard Owusu</strong> is a senior software
-            engineer who designs and delivers enterprise systems, AI applications, and scalable
-            product architectures. As founder of{' '}
+            <strong className="font-semibold text-ink">Bernard Owusu</strong> is an emerging
+            researcher in human-centred cybersecurity and privacy engineering, and an experienced
+            software engineer. He holds a First Class BSc in Information Technology and is the
+            founder of{' '}
             <a
               href={COMPANY.url}
               target="_blank"
@@ -30,21 +35,47 @@ export function About() {
             >
               {COMPANY.name}
             </a>
-            , he leads projects from technical strategy through production — not just implementation.
+            , where he leads full-stack, mobile and AI projects from technical strategy through
+            production.
+          </p>
+
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            {academicPositioning}
           </p>
 
           <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {leadershipSignals.map((signal) => (
-              <li
-                key={signal.title}
-                className="rounded-lg border border-border bg-surface px-4 py-4"
+            <li className="rounded-lg border border-accent/30 bg-surface px-4 py-4 ring-1 ring-accent/10">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
+                Academic &amp; Research
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Academic profile, research interests, the Beyond the Firewall case study, and
+                research outputs.
+              </p>
+              <button
+                type="button"
+                onClick={() => goTo(SECTION.research)}
+                className="mt-3 text-sm font-semibold text-accent hover:underline"
               >
-                <p className="text-sm font-semibold text-ink">{signal.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                  {signal.description}
-                </p>
-              </li>
-            ))}
+                Explore research →
+              </button>
+            </li>
+            <li className="rounded-lg border border-border bg-surface px-4 py-4">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Software Engineering
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Full-stack and mobile products, enterprise systems, and technical experience built
+                through CODETECHS.
+              </p>
+              <button
+                type="button"
+                onClick={() => goTo(SECTION.software)}
+                className="mt-3 text-sm font-semibold text-accent hover:underline"
+              >
+                Explore engineering →
+              </button>
+            </li>
           </ul>
         </div>
       </div>

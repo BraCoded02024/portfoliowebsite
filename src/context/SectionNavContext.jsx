@@ -1,14 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { SECTION_HASHES, SECTION_LABELS, LEGACY_HASHES, sectionHref } from '../data/sections'
 
-export const SECTION_LABELS = ['Intro', 'About', 'Experience', 'Work', 'Skills', 'Contact']
+function readInitialIndex(sectionCount) {
+  if (typeof window === 'undefined') return 0
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase()
+  if (!hash) return 0
+  const fromHash = SECTION_HASHES.indexOf(hash)
+  const index = fromHash >= 0 ? fromHash : (LEGACY_HASHES[hash] ?? 0)
+  return index < sectionCount ? index : 0
+}
 
 const SectionNavContext = createContext(null)
 
 export function SectionNavProvider({ children, sectionCount = SECTION_LABELS.length }) {
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [initialIndex] = useState(() => readInitialIndex(sectionCount))
+  const [activeIndex, setActiveIndex] = useState(initialIndex)
   const [direction, setDirection] = useState(1)
   const locked = useRef(false)
-  const activeRef = useRef(0)
+  const activeRef = useRef(initialIndex)
   const lockTimer = useRef(null)
 
   const releaseLock = useCallback(() => {
@@ -31,9 +40,22 @@ export function SectionNavProvider({ children, sectionCount = SECTION_LABELS.len
       locked.current = true
       releaseLock()
       setActiveIndex(index)
+      // Keep the address bar shareable (/#research) without adding history entries.
+      try {
+        window.history.replaceState(null, '', index === 0 ? window.location.pathname : sectionHref(index))
+      } catch {
+        /* ignore */
+      }
     },
     [sectionCount, releaseLock],
   )
+
+  // Follow manual hash changes (e.g. clicking /#software while already on the page).
+  useEffect(() => {
+    const onHashChange = () => goTo(readInitialIndex(sectionCount))
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [goTo, sectionCount])
 
   const next = useCallback(() => goTo(activeRef.current + 1), [goTo])
   const prev = useCallback(() => goTo(activeRef.current - 1), [goTo])
@@ -67,4 +89,9 @@ export function useSectionNav() {
   const ctx = useContext(SectionNavContext)
   if (!ctx) throw new Error('useSectionNav must be used within SectionNavProvider')
   return ctx
+}
+
+/** Returns null on standalone pages (e.g. the research case study) that have no flip-book. */
+export function useOptionalSectionNav() {
+  return useContext(SectionNavContext)
 }

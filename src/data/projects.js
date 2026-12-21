@@ -6,7 +6,8 @@ import movieStreamImg from '../assets/movie-stream.png'
 import choplifeeLoginImg from '../assets/choplifee-login.png'
 import choplifeeVideo from '../assets/full recording Choplifee.compressed.mp4'
 import mamapeaceminiMartImg from '../assets/mamapeacemini_mart.webp'
-import notifyImg from '../assets/notify.png'
+import notifyImg from '../assets/notify.webp'
+import notifyVideo from '../assets/notify-scroll.compressed.mp4'
 import { contactInfo } from './contact.js'
 
 /** GitHub button on each card opens your profile (same as footer / contact). */
@@ -29,6 +30,20 @@ export const projects = [
     image: choplifeeLoginImg,
     cardVideo: choplifeeVideo,
     cardVideoDelayMs: 800,
+    liveUrl: '#',
+    githubUrl: githubProfileUrl,
+  },
+  {
+    id: 'presence',
+    title: 'Presence',
+    featured: true,
+    description:
+      'Biometric identity-management system built around computer vision. Project details and screenshots are being added.',
+    impact: 'Biometrics · Identity management · Computer vision',
+    researchNote:
+      'Biometric data raises privacy and identity questions that connect to my research interests in biometric privacy and privacy engineering.',
+    features: ['Biometric identification', 'Identity management', 'Computer vision'],
+    tech: ['Computer Vision', 'Biometrics'],
     liveUrl: '#',
     githubUrl: githubProfileUrl,
   },
@@ -60,6 +75,8 @@ export const projects = [
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Arkesel SMS'],
     image: notifyImg,
+    cardVideo: notifyVideo,
+    cardVideoDelayMs: 900,
     liveUrl: 'https://notify.codedtechs.com',
     githubUrl: githubProfileUrl,
   },

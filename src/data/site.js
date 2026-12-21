@@ -8,10 +8,13 @@ export const SITE_CANONICAL = (
 
 export const PERSON = {
   name: 'Bernard Owusu',
-  alternateName: ['Bernard', 'Bernard Owusu Software Engineer'],
-  jobTitle: 'Senior Software Engineer | Enterprise Systems & AI',
+  alternateName: ['Bernard', 'Bernard Owusu Software Engineer', 'Bernard Owusu Researcher'],
+  /** Primary (academic) identity. */
+  jobTitle: 'Emerging Researcher in Human-Centred Cybersecurity and Privacy Engineering',
+  /** Supporting (professional) identity. */
+  supportingTitle: 'Software Engineer | Full-Stack and Mobile Development',
   description:
-    'Bernard Owusu is a senior software engineer and founder of CODETECHS, building scalable enterprise platforms, AI-powered applications, and production-grade digital products end to end.',
+    'Bernard Owusu is an emerging researcher in human-centred cybersecurity and privacy engineering, and a software engineer (full-stack and mobile) and founder of CODETECHS.',
 }
 
 /** Link to your business site — set the exact URL you use publicly. */

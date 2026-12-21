@@ -56,13 +56,19 @@ export function ProjectCard({ project, onViewDetail, index, featured = false }) 
           </span>
         )}
 
-        <img
-          src={project.image}
-          alt={`${project.title} screenshot`}
-          className={`h-full w-full object-contain object-center transition-opacity duration-300 ${
-            canShowVideo ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            className={`h-full w-full object-contain object-center transition-opacity duration-300 ${
+              canShowVideo ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center px-6 text-center">
+            <p className="font-display text-2xl tracking-tight text-ink-muted">{project.title}</p>
+          </div>
+        )}
 
         {project.cardVideo && (
           <video
@@ -87,6 +93,12 @@ export function ProjectCard({ project, onViewDetail, index, featured = false }) 
 
         {project.impact && (
           <p className="mt-2 text-xs font-medium text-accent">{project.impact}</p>
+        )}
+
+        {project.researchNote && (
+          <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <span className="font-semibold text-ink">Research link:</span> {project.researchNote}
+          </p>
         )}
 
         <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">

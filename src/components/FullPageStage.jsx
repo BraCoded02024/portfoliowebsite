@@ -232,7 +232,7 @@ export function FullPageStage({ sections }) {
           }
           className="absolute inset-0 flex flex-col overflow-hidden bg-surface"
         >
-          <div className="flex min-h-0 flex-1 flex-col pt-28 md:pt-20">
+          <div className="flex min-h-0 flex-1 flex-col pt-28 lg:pt-20">
             <Active />
           </div>
         </motion.div>

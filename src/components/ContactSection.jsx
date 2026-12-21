@@ -29,10 +29,10 @@ export function ContactSection() {
           Contact
         </p>
         <h2 className="mt-3 font-display text-3xl tracking-tight text-ink sm:text-4xl">
-          Let&apos;s build something remarkable
+          Let&apos;s collaborate
         </h2>
         <p className="mt-4 max-w-2xl text-base text-ink-muted">
-          Open to senior engineering roles, technical leadership, and high-impact product work.
+          Open to research collaboration, academic conversations, and software engineering work.
         </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-5 lg:gap-12">

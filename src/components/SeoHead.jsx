@@ -25,9 +25,13 @@ function buildPersonSchema() {
     '@type': 'Person',
     name: PERSON.name,
     alternateName: PERSON.alternateName,
-    jobTitle: PERSON.jobTitle,
+    jobTitle: [PERSON.jobTitle, PERSON.supportingTitle],
     description: PERSON.description,
     url: SITE_CANONICAL,
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'University of Energy and Natural Resources, Sunyani',
+    },
     worksFor: {
       '@type': 'Organization',
       name: COMPANY.name,
@@ -71,9 +75,9 @@ function buildOrganizationSchema() {
  * Helps Google associate searches for "Bernard Owusu" / "Bernard" with this site when combined with your domain and backlinks.
  */
 export function SeoHead() {
-  const title = `${PERSON.name} | Senior Software Engineer & AI Developer | ${COMPANY.name} Founder`
+  const title = `${PERSON.name} | Human-Centred Cybersecurity Researcher & Software Engineer | ${COMPANY.name} Founder`
   const description =
-    'Bernard Owusu — Senior Software Engineer, enterprise systems architect, and founder of CODETECHS. Portfolio: case studies, AI products, scalable platforms, and production delivery.'
+    'Bernard Owusu — emerging researcher in human-centred cybersecurity and privacy engineering, and software engineer (full-stack and mobile). Research case studies, software projects, and founder of CODETECHS.'
 
   useEffect(() => {
     document.title = title
@@ -98,6 +102,10 @@ export function SeoHead() {
       'CODETECHS founder',
       'enterprise software engineer',
       'AI developer portfolio',
+      'human-centred cybersecurity',
+      'privacy engineering',
+      'phishing resistance research',
+      'usable security',
     ].join(', '))
     setMeta('name', 'author', PERSON.name)
     setMeta('name', 'google-site-verification', 'google60bb893ad44374bf')

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { contactInfo, cvPath } from '../data/contact'
 import { COMPANY, PERSON } from '../data/site'
 import profilePhoto from '../assets/profile.jpeg'
+import { SECTION } from '../data/sections'
 import { useSectionNav } from '../context/SectionNavContext'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -42,10 +43,14 @@ export function Hero() {
             <p className="mt-5 text-base font-medium leading-snug text-ink sm:text-lg">
               {PERSON.jobTitle}
             </p>
+            <p className="mt-2 text-sm font-medium leading-snug text-ink-muted sm:text-base">
+              {PERSON.supportingTitle}
+            </p>
 
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-              I architect and ship scalable enterprise platforms, AI-powered products, and
-              production systems — from database design to client delivery. Founder of{' '}
+              I research how human behaviour, trust and software design shape the security and
+              privacy of digital systems — and I build the full-stack, mobile and AI products to
+              match, from database design to client delivery. Founder of{' '}
               <a
                 href={COMPANY.url}
                 target="_blank"
@@ -58,7 +63,7 @@ export function Hero() {
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Highlights">
-              {['4 years experience', 'Enterprise & AI', 'Founder @ CODETECHS'].map((item) => (
+              {['First Class BSc IT', '4 years software experience', 'Founder @ CODETECHS'].map((item) => (
                 <li
                   key={item}
                   className="rounded-md border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-muted"
@@ -71,8 +76,15 @@ export function Hero() {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => goTo(3)}
+                onClick={() => goTo(SECTION.research)}
                 className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                View research
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(SECTION.software)}
+                className="inline-flex items-center justify-center rounded-md border border-border bg-surface-elevated px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/20"
               >
                 View projects
               </button>

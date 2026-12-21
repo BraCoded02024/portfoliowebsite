@@ -4,12 +4,24 @@ import { Navbar } from '../components/Navbar'
 import { FullPageStage } from '../components/FullPageStage'
 import { Hero } from '../components/Hero'
 import { About } from '../components/About'
+import { ResearchSection } from '../components/ResearchSection'
 import { ExperienceSection } from '../components/ExperienceSection'
 import { ProjectsSection } from '../components/ProjectsSection'
 import { SkillsSection } from '../components/SkillsSection'
+import { EducationSection } from '../components/EducationSection'
 import { ContactSlide } from '../components/ContactSlide'
 
-const sections = [Hero, About, ExperienceSection, ProjectsSection, SkillsSection, ContactSlide]
+/** Order must match SECTION in context/SectionNavContext.jsx. */
+const sections = [
+  Hero,
+  About,
+  ResearchSection,
+  ProjectsSection,
+  SkillsSection,
+  ExperienceSection,
+  EducationSection,
+  ContactSlide,
+]
 
 export function Home() {
   return (
